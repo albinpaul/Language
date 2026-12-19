@@ -11,6 +11,7 @@ ExternalProject_Add(
   BINARY_DIR "@GOOGLETEST_DOWNLOAD_ROOT@/googletest-build"
   GIT_REPOSITORY
     https://github.com/google/googletest.git
+  GIT_TAG v1.15.2
   CONFIGURE_COMMAND ""
   BUILD_COMMAND ""
   INSTALL_COMMAND ""

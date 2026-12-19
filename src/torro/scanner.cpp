@@ -9,9 +9,6 @@ Token::Token(TokenType type, std::string lexeme, int line) :
 }
 
 
-// helper constant for the visitor #3
-template<class> inline constexpr bool always_false_v = false;
-
 std::ostream& operator<<(std::ostream& os, const Token& dt) {
     os << dt.type << " " << dt.lexeme << " ";
     std::visit(

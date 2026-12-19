@@ -33,10 +33,11 @@ int Torro::run(std::string &fileSource) {
     std::vector <Token> tokens = scan.scanTokens();
     Parser parser(tokens);
     spExpr expression =  parser.parse();
-    std::cout << std::make_shared<AstPrinter> ()->print(expression) << std::endl;
-    if (Torro::getInstance() -> hasError) {
+    // A syntax error leaves no tree, so stop before anything walks it.
+    if (Torro::getInstance() -> hasError || !expression) {
         exit(65);
     }
+    std::cout << std::make_shared<AstPrinter> ()->print(expression) << std::endl;
     Torro::getInstance()->interpretor->interpret(expression);
     if (Torro::getInstance() -> hasRunTimeError) {
         exit(70);
